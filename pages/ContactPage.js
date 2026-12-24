@@ -24,7 +24,12 @@ export class ContactPage extends BasePage {
     await this.page.getByTestId('first-name').fill(data.firstName);
     await this.page.getByTestId('last-name').fill(data.lastName);
     await this.page.getByTestId('email').fill(data.email);
-    await this.page.getByTestId('subject').selectOption({ label: data.subject });
+    // One version of the shop stores a value only when you leave the field.
+    // selectOption does not enter the list, so enter and leave it here.
+    const subject = this.page.getByTestId('subject');
+    await subject.focus();
+    await subject.selectOption({ label: data.subject });
+    await subject.blur();
     await this.page.getByTestId('message').fill(data.message);
     await this.page.getByTestId('message').blur();
   }
