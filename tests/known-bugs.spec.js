@@ -124,13 +124,16 @@ test.describe('Forms', () => {
   test('B13 contact form accepts a wrong email', async ({ page, contactPage }) => {
     await contactPage.mockServer();
     await contactPage.open();
-    // The email check works at first and is switched off about 20 ms after the page opens.
-    // So fill the form first and type the wrong email last, like a person would.
     await contactPage.fill(contact);
-    await page.getByTestId('email').fill('testuser.com');
-    await contactPage.sendButton.click();
-    await expectStillBroken(() =>
-      expect(contactPage.message('Email format is invalid')).toBeVisible(quick));
+    // The email check works at first and is switched off a moment after the page opens.
+    // A person never sees that, but Playwright is fast enough to. So try again for a while.
+    // If the message can never be sent, the bug is fixed and this test fails.
+    await expect(async () => {
+      await page.getByTestId('email').fill('');
+      await page.getByTestId('email').fill('testuser.com');
+      await contactPage.sendButton.click();
+      await expect(contactPage.message('Thanks for your message')).toBeVisible({ timeout: 1_500 });
+    }).toPass({ timeout: 15_000 });
   });
 
   test('B19 empty login does not name the fields', async ({ page }) => {
