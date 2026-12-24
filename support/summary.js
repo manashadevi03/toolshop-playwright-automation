@@ -27,8 +27,9 @@ report.suites.forEach((s) => walk(s, []));
 
 // Network problems and the start of the page content at the moment of the failure
 const details = (r) => {
-  const snapshot = r.page.split('```yaml')[1]?.split('```')[0] ?? '';
-  return `Network problems:\n${r.network.slice(0, 600) || 'none'}\n\nPage:${snapshot.slice(0, 1200)}`;
+  const yaml = r.page.split('```yaml')[1]?.split('```')[0] ?? '';
+  const snapshot = yaml.slice(Math.max(0, yaml.indexOf('- heading'))); // skip the menu
+  return `Network problems:\n${r.network.slice(0, 600) || 'none'}\n\nPage:\n${snapshot.slice(0, 1200)}`;
 };
 
 const words = { expected: 'passed', unexpected: 'failed', flaky: 'passed on retry', skipped: 'skipped' };
