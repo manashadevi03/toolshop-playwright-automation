@@ -1,0 +1,19 @@
+{
+  "name": "toolshop-playwright-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End to end automation of the Toolshop practice site with Playwright and JavaScript",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:chrome": "playwright test --project=chrome",
+    "test:api": "playwright test --project=api",
+    "test:bugs": "playwright test --project=known-bugs",
+    "test:headed": "playwright test --project=chrome --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": { "@playwright/test": "1.66.1" }
+}
