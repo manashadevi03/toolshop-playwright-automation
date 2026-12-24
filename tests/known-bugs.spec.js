@@ -121,10 +121,13 @@ test.describe('Forms', () => {
       expect(page.getByText('Email is required')).toBeVisible(quick));
   });
 
-  test('B13 contact form accepts a wrong email', async ({ contactPage }) => {
+  test('B13 contact form accepts a wrong email', async ({ page, contactPage }) => {
     await contactPage.mockServer();
     await contactPage.open();
-    await contactPage.fill({ ...contact, email: 'testuser.com' });
+    // The email check works at first and is switched off about 20 ms after the page opens.
+    // So fill the form first and type the wrong email last, like a person would.
+    await contactPage.fill(contact);
+    await page.getByTestId('email').fill('testuser.com');
     await contactPage.sendButton.click();
     await expectStillBroken(() =>
       expect(contactPage.message('Email format is invalid')).toBeVisible(quick));

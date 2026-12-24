@@ -65,5 +65,6 @@ test('the cart is kept after a refresh', async ({ page, productPage, cartPage })
   await productPage.addToCart(2);
   await cartPage.open();
   await page.reload();
+  await cartPage.waitForPage(cartPage.quantity);
   await expect(cartPage.quantity).toHaveValue('2');
 });

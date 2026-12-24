@@ -32,6 +32,7 @@ for (const [link, name] of [['nav-hand-tools', 'Hand Tools'], ['nav-power-tools'
 test('Home link goes back to the home page', async ({ page, homePage, contactPage }) => {
   await contactPage.open();
   await homePage.homeLink.click();
+  await homePage.waitForPage(homePage.cards);
   await expect(page).toHaveURL('/');
   await expect(homePage.cards).toHaveCount(9);
 });

@@ -45,15 +45,17 @@ test.describe('Contact form', () => {
   });
 });
 
-test('empty login points out both fields', async ({ page }) => {
+test('empty login points out both fields', async ({ page, homePage }) => {
   await page.goto('/auth/login');
+  await homePage.waitForPage(page.getByTestId('login-submit'));
   await page.getByTestId('login-submit').click();
   await expect(page.getByTestId('email-error')).toHaveText('Email is required');
   await expect(page.getByTestId('password-error')).toHaveText('Password is required');
 });
 
-test('forgot password needs an email', async ({ page }) => {
+test('forgot password needs an email', async ({ page, homePage }) => {
   await page.goto('/auth/forgot-password');
+  await homePage.waitForPage(page.getByTestId('forgot-password-submit'));
   await page.getByTestId('forgot-password-submit').click();
   await expect(page.getByText('Email is required')).toBeVisible();
 });
