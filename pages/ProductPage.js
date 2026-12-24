@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test';
 import { BasePage } from './BasePage.js';
 
 export class ProductPage extends BasePage {
@@ -15,14 +16,13 @@ export class ProductPage extends BasePage {
     return Number((await this.unitPrice.innerText()).replace('$', ''));
   }
 
+  // Waits until the cart icon shows a new number. That is what a user waits for too,
+  // and it works on both versions of the shop (one saves on the server, one in the browser).
   async addToCart(quantity = 1) {
     if (quantity !== 1) await this.quantity.fill(String(quantity));
-    // The first product sends two calls: POST /carts makes the cart and
-    // POST /carts/<id> puts the product in it. Only the second one means "saved".
-    const saved = this.page.waitForResponse(
-      (r) => /\/carts\/\w+$/.test(r.url()) && r.request().method() === 'POST' && r.ok(),
-    );
+    const before = (await this.cartCount.count()) ? await this.cartCount.textContent() : null;
     await this.addToCartButton.click();
-    await saved;
+    await expect(this.cartCount).toBeAttached();
+    if (before !== null) await expect(this.cartCount).not.toHaveText(before);
   }
 }

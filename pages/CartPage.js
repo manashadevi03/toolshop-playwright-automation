@@ -11,8 +11,10 @@ export class CartPage extends BasePage {
     this.proceed = page.getByTestId('proceed-1');
   }
 
+  // Uses the cart icon like a customer. On a phone the menu must be opened first.
   async open() {
-    await super.open('/checkout');
+    if (await this.phoneMenuButton.isVisible()) await this.phoneMenuButton.click();
+    await this.cartIcon.click();
     await this.titles.first().waitFor();
   }
 

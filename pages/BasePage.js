@@ -5,6 +5,8 @@ export class BasePage {
     this.routePrefix = routePrefix;
     this.homeLink = page.getByTestId('nav-home');
     this.categoriesMenu = page.getByTestId('nav-categories');
+    this.cartIcon = page.getByTestId('nav-cart');
+    this.phoneMenuButton = page.getByRole('button', { name: 'Toggle navigation' });
     this.cartCount = page.getByTestId('cart-quantity');
   }
 
