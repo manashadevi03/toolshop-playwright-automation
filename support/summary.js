@@ -17,9 +17,10 @@ const walk = (suite, path) => {
         project: t.projectName,
         title: [...path, spec.title].join(' > '),
         status: t.status,
-        network: read(t.results.at(-1), 'network-problems'),
-        page: read(t.results.at(-1), 'error-context'),
-        error: t.results.at(-1)?.error?.message?.replace(/\u001b\[\d+m/g, '') ?? '',
+        network: read(t.results.findLast((x) => x.error), 'network-problems'),
+        page: read(t.results.findLast((x) => x.error), 'error-context'),
+        // for a test that passed on retry, this is the error of the first try
+        error: t.results.findLast((x) => x.error)?.error.message.replace(/\u001b\[\d+m/g, '') ?? '',
       });
   for (const s of suite.suites ?? []) walk(s, s.title && !s.title.endsWith('.js') ? [...path, s.title] : path);
 };
