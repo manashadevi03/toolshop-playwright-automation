@@ -17,8 +17,10 @@ export class ProductPage extends BasePage {
 
   async addToCart(quantity = 1) {
     if (quantity !== 1) await this.quantity.fill(String(quantity));
+    // The first product sends two calls: POST /carts makes the cart and
+    // POST /carts/<id> puts the product in it. Only the second one means "saved".
     const saved = this.page.waitForResponse(
-      (r) => r.url().includes('/carts') && r.request().method() === 'POST',
+      (r) => /\/carts\/\w+$/.test(r.url()) && r.request().method() === 'POST' && r.ok(),
     );
     await this.addToCartButton.click();
     await saved;

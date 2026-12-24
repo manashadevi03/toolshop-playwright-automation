@@ -16,10 +16,11 @@ export class BasePage {
     return this.page.getByText(text).first();
   }
 
-  // Starts listening before the action, so a fast answer is not missed
+  // Starts listening before the action, so a fast answer is not missed.
+  // The method is not checked, because the shop asks for its lists with QUERY, not GET.
   async andWaitForProducts(action) {
     const answer = this.page.waitForResponse(
-      (r) => r.url().includes('/products') && r.request().method() === 'GET' && r.ok(),
+      (r) => r.url().includes('/products') && r.request().method() !== 'OPTIONS' && r.ok(),
     );
     await action();
     await answer;
