@@ -95,7 +95,7 @@ test.describe('Product list', () => {
     await homePage.categoriesMenu.click();
     await page.getByRole('link', { name: 'Chainsaws' }).click();
     await expect(page).toHaveURL(/chainsaws/);
-    await expectStillBroken(() => expect(page.getByText('Page Not Found')).toBeHidden(quick));
+    await expectStillBroken(() => expect(homePage.cards.first()).toBeVisible(quick));
   });
 
   test('B20 logo picture is broken', async ({ page }) => {
@@ -113,11 +113,12 @@ test.describe('Product list', () => {
 });
 
 test.describe('Forms', () => {
-  test('B12 forgot password accepts an empty email', async ({ page, homePage }) => {
-    await homePage.page.goto('/#/auth/forgot-password');
+  test('B12 forgot password accepts an empty email', async ({ page }) => {
+    await page.goto('/#/auth/forgot-password');
     await page.getByTestId('forgot-password-submit').click();
+    await expect(page.getByText('successfully updated')).toBeVisible();
     await expectStillBroken(() =>
-      expect(page.getByText('successfully updated')).toBeHidden(quick));
+      expect(page.getByText('Email is required')).toBeVisible(quick));
   });
 
   test('B13 contact form accepts a wrong email', async ({ contactPage }) => {
