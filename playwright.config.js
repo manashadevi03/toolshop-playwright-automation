@@ -21,6 +21,7 @@ export default defineConfig({
   use: {
     baseURL: SHOP,
     testIdAttribute: 'data-test', // the shop marks its elements with data-test
+    actionTimeout: 15_000,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
