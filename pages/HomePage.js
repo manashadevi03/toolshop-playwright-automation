@@ -16,7 +16,7 @@ export class HomePage extends BasePage {
 
   async open(path = '/') {
     await super.open(path);
-    await this.cards.first().waitFor();
+    await this.waitForPage(this.cards);
   }
 
   async sortBy(value) {

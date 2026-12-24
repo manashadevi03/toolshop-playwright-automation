@@ -8,7 +8,7 @@ export class ContactPage extends BasePage {
 
   async open() {
     await super.open('/contact');
-    await this.sendButton.waitFor();
+    await this.waitForPage(this.sendButton);
   }
 
   // Answers the form in place of the server, so no dummy mail reaches the real site

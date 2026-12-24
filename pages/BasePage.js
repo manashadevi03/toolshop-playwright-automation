@@ -1,3 +1,5 @@
+import { test } from '@playwright/test';
+
 // Things that every page has: the menu, the cart icon and the messages.
 export class BasePage {
   constructor(page, routePrefix = '') {
@@ -12,6 +14,14 @@ export class BasePage {
 
   async open(path = '/') {
     await this.page.goto(this.routePrefix + path);
+  }
+
+  // Waits for the page. The site is protected by a security service that sometimes
+  // asks "are you a bot?". We do not try to get past it: the test is skipped and says why.
+  async waitForPage(element) {
+    const securityCheck = this.page.getByRole('heading', { name: /security verification/i });
+    await element.first().or(securityCheck).first().waitFor();
+    test.skip(await securityCheck.isVisible(), 'Stopped by the security check of the site');
   }
 
   message(text) {
